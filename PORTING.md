@@ -78,6 +78,8 @@ Retro-Go has five input drivers:
 
 You can combine any of them by defining the appropriate `RG_GAMEPAD_*_MAP` in your `config.h`. Refer to `rg_input.h` or other targets to see how configuration is done.
 
+The ESP32-S3-DevKit target also enables USB HID input for the Enter E-GPV (VID 0x0079, PID 0x0006) and generic HID gamepads. It requires ESP-IDF 5.0 or newer and a board USB-C port wired to the ESP32-S3 USB D+/D- pins, configured for host mode and able to provide 5V VBUS power. The Enter E-GPV maps its D-pad, buttons 1-4 to A/B/Menu/Option, and Select/Start; stick axes and shoulder/trigger/stick-click buttons are ignored.
+
 
 ### sdkconfig
 

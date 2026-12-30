@@ -8,6 +8,10 @@ else() # esp-idf 4.1 - 4.4
     set(COMPONENT_REQUIRES "spi_flash fatfs app_update esp_adc_cal json nvs_flash esp_wifi esp_http_client")
 endif()
 
+if(RG_BUILD_TARGET STREQUAL "RG_TARGET_ESP32_S3_DEVKIT" AND IDF_VERSION_MAJOR GREATER_EQUAL 5)
+    list(APPEND COMPONENT_REQUIRES "usb_host_hid")
+endif()
+
 register_component()
 
 # Small size is preferred because of the small cache and most things here aren't performance sensitive!

@@ -57,6 +57,7 @@
     {RG_KEY_A,      .num = GPIO_NUM_15, .pullup = 1, .level = 0},\
     {RG_KEY_B,      .num = GPIO_NUM_5,  .pullup = 1, .level = 0},\
 }
+#define RG_GAMEPAD_USB_HID
 // Input
 
 
