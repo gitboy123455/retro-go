@@ -5,6 +5,10 @@
 #include <string.h>
 #include <math.h>
 
+#if defined(RG_GAMEPAD_USB_HID) && defined(ESP_PLATFORM) && ESP_IDF_VERSION_MAJOR >= 5
+#include "rg_usb_gamepad.h"
+#endif
+
 #ifdef ESP_PLATFORM
 #include <driver/gpio.h>
 #include <driver/adc.h>
@@ -106,6 +110,10 @@ bool rg_input_read_battery_raw(rg_battery_t *out)
 bool rg_input_read_gamepad_raw(uint32_t *out)
 {
     uint32_t state = 0;
+
+#if defined(RG_GAMEPAD_USB_HID) && defined(ESP_PLATFORM) && ESP_IDF_VERSION_MAJOR >= 5
+    state |= rg_usb_gamepad_read();
+#endif
 
 #if defined(RG_GAMEPAD_ADC_MAP)
     static int old_adc_values[RG_COUNT(keymap_adc)];
@@ -334,6 +342,13 @@ void rg_input_init(void)
     UPDATE_GLOBAL_MAP(keymap_serial);
 #endif
 
+#if defined(RG_GAMEPAD_USB_HID) && defined(ESP_PLATFORM) && ESP_IDF_VERSION_MAJOR >= 5
+    rg_usb_gamepad_init();
+    gamepad_mapped |= RG_KEY_UP | RG_KEY_RIGHT | RG_KEY_DOWN | RG_KEY_LEFT |
+                      RG_KEY_SELECT | RG_KEY_START | RG_KEY_MENU | RG_KEY_OPTION |
+                      RG_KEY_A | RG_KEY_B;
+#endif
+
 
 #if RG_BATTERY_DRIVER == 1 /* ADC */
     RG_LOGI("Initializing ADC battery driver...");
@@ -367,6 +382,9 @@ void rg_input_init(void)
 void rg_input_deinit(void)
 {
     input_task_running = false;
+#if defined(RG_GAMEPAD_USB_HID) && defined(ESP_PLATFORM) && ESP_IDF_VERSION_MAJOR >= 5
+    rg_usb_gamepad_deinit();
+#endif
     // while (gamepad_state != -1)
     //     rg_task_yield();
     RG_LOGI("Input terminated.\n");
